@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Information</title>
+    <link rel="stylesheet" type="text/css" href="stylesheet.css">
+</head>
+
+<body>
+    <div class="container">
+        <form autocomplete="off" method="post" name="google-sheet">
+            <h3><center>Contact form</center></h3>
+            <input type="text" placeholder="Your full name" name="name">
+            <input type="text" placeholder=" Your department name" name="Department name">
+            <input type="text" placeholder="Your mobile no" name="mobile">
+            <select name="Year">
+                <option value="Not selected">Select an Year</option>
+                <option value="First year">First year</option>
+                <option value="Second year">Second year</option>
+                <option value="Third year">Third year</option>
+            </select>
+            <select name="Dilpma or Degree">
+                <option value="Not selected">Select one Diploma or Degree</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Degree">Degree</option>
+            </select>
+            <select name="Photo content">
+                <option value="Not selected">Select your photo content</option>
+                <option value="Nature">Nature</option>
+                <option value="Birds">Birds</option>
+                <option value="Animals">Animals</option>
+                <option value="Monuments">Monuments</option>
+                <option value="Portrait categories">Portrait categories</option>
+            </select>
+             
+            <button type="submit" name="submit">send</button>
+            <button type="reset" class="reset">reset</button>
+        </form>
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbySldMUA_6CbQDPcN_NId5sur-6_x-sZaKyzBtv1uXZ9SPZAIZkUFm4QW4MikDIjjfh/exec'
+        const form = document.forms['google-sheet']
+      
+        form.addEventListener('submit', e => {
+          e.preventDefault()
+          fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => alert("Thanks for Contacting us..! We Will Contact You Soon..."))
+            .catch(error => console.error('Error!', error.message))
+        })
+      </script>
+      <script>
+        const photoSelect = document.querySelector('select[name="Photo content"]');
+    
+        photoSelect.addEventListener("change", function () {
+            let selected = this.value;
+            let imageUrl = "";
+    
+            switch (selected) {
+                case "Nature":
+                    imageUrl = "url('https://img.freepik.com/free-photo/beautiful-natural-landscape_23-2151922769.jpg?semt=ais_hybrid&w=740')";
+                    break;
+                case "Birds":
+                    imageUrl = "url('peacock.png')";
+                    break;
+                case "Animals":
+                    imageUrl = "url('https://t3.ftcdn.net/jpg/16/04/43/80/360_F_1604438018_sxeB3ltcmtwBNHkcxkSg5GSjHNh6v5CC.jpg')" ;
+                    
+                    break;
+                case "Monuments":
+                    imageUrl = "url('https://media.assettype.com/thequint%2F2016-12%2Fadb96f5b-f93a-434a-bba3-834decba9146%2Fbef1f0a6-7ca5-44d4-9fc4-83c02b22f2af.jpg?rect=1%2C0%2C949%2C534&auto=format%2Ccompress&fmt=webp&width=720')";
+                    break;
+                case "Portrait categories":
+                    imageUrl = "url('https://images.unsplash.com/photo-1517841905240-472988babdf9')";
+                    break;
+                default:
+                    imageUrl = "url('https://thumbs.dreamstime.com/b/digital-art-infinity-symbol-made-glowing-data-points-lines-dark-blue-background-modern-tech-design-futuristic-384835732.jpg')";
+            }
+    
+            document.body.style.backgroundImage = imageUrl;
+        });
+    </script>
+    
+
+</body>
+
+</html>
